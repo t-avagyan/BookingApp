@@ -179,10 +179,7 @@ namespace BookingApp.Infrastructure.Migrations
                     b.Property<TimeOnly>("EndTime")
                         .HasColumnType("time without time zone");
 
-                    b.Property<int>("StaffId")
-                        .HasColumnType("integer");
-
-                    b.Property<Guid?>("StaffId1")
+                    b.Property<Guid>("StaffId")
                         .HasColumnType("uuid");
 
                     b.Property<TimeOnly>("StartTime")
@@ -190,7 +187,7 @@ namespace BookingApp.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("StaffId1");
+                    b.HasIndex("StaffId");
 
                     b.ToTable("WorkingHours");
                 });
@@ -247,7 +244,9 @@ namespace BookingApp.Infrastructure.Migrations
                 {
                     b.HasOne("BookingApp.Domain.Entities.Staff", "Staff")
                         .WithMany("WorkingHours")
-                        .HasForeignKey("StaffId1");
+                        .HasForeignKey("StaffId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Staff");
                 });

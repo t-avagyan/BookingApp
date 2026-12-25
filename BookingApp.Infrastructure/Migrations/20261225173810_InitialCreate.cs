@@ -131,8 +131,7 @@ namespace BookingApp.Infrastructure.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
-                    StaffId = table.Column<int>(type: "integer", nullable: false),
-                    StaffId1 = table.Column<Guid>(type: "uuid", nullable: true),
+                    StaffId = table.Column<Guid>(type: "uuid", nullable: false),
                     DayOfWeek = table.Column<int>(type: "integer", nullable: false),
                     StartTime = table.Column<TimeOnly>(type: "time without time zone", nullable: false),
                     EndTime = table.Column<TimeOnly>(type: "time without time zone", nullable: false),
@@ -142,10 +141,11 @@ namespace BookingApp.Infrastructure.Migrations
                 {
                     table.PrimaryKey("PK_WorkingHours", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_WorkingHours_StaffMembers_StaffId1",
-                        column: x => x.StaffId1,
+                        name: "FK_WorkingHours_StaffMembers_StaffId",
+                        column: x => x.StaffId,
                         principalTable: "StaffMembers",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateIndex(
@@ -174,9 +174,9 @@ namespace BookingApp.Infrastructure.Migrations
                 column: "BusinessId1");
 
             migrationBuilder.CreateIndex(
-                name: "IX_WorkingHours_StaffId1",
+                name: "IX_WorkingHours_StaffId",
                 table: "WorkingHours",
-                column: "StaffId1");
+                column: "StaffId");
         }
 
         /// <inheritdoc />
