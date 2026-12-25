@@ -13,7 +13,7 @@ namespace BookingApp.Domain.Entities
         public string CustomerPhone { get; set; } = string.Empty;
         public DateTime StartUtc { get; set; }
         public DateTime EndUtc { get; set; }
-        public BookingStatus Status { get; set; }
         public DateTime? CancelledAtUtc { get; set; }
+        public BookingStatus Status { get; set; }
     }
 }
