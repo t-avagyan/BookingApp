@@ -142,7 +142,8 @@ namespace BookingApp.Infrastructure.Migrations
 
                     b.Property<string>("FullName")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
@@ -151,7 +152,7 @@ namespace BookingApp.Infrastructure.Migrations
 
                     b.HasIndex("BusinessId");
 
-                    b.ToTable("StaffMembers");
+                    b.ToTable("staff_members", (string)null);
                 });
 
             modelBuilder.Entity("BookingApp.Domain.Entities.WorkingHours", b =>

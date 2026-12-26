@@ -21,7 +21,7 @@ namespace BookingApp.Infrastructure.Repositories
 
         public async Task<List<Service>> GetByBusinessIdAsync(Guid businessId)
         {
-            return await context.Services.Where(s => s.BusinessId == businessId).ToListAsync();
+            return await context.Services.AsNoTracking().Where(s => s.BusinessId == businessId).ToListAsync();
         }
     }
 }

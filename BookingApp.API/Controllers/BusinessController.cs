@@ -35,7 +35,5 @@ namespace BookingApp.API.Controllers
 
             return CreatedAtAction(nameof(GetByIdAsync), new { id = result.Id }, result);
         }
-
-        
     }
 }
