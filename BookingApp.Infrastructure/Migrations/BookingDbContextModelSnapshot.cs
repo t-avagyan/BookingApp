@@ -45,16 +45,10 @@ namespace BookingApp.Infrastructure.Migrations
                     b.Property<DateTime>("EndUtc")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<int>("ServiceId")
-                        .HasColumnType("integer");
-
-                    b.Property<Guid?>("ServiceId1")
+                    b.Property<Guid>("ServiceId")
                         .HasColumnType("uuid");
 
-                    b.Property<int>("StaffId")
-                        .HasColumnType("integer");
-
-                    b.Property<Guid?>("StaffId1")
+                    b.Property<Guid>("StaffId")
                         .HasColumnType("uuid");
 
                     b.Property<DateTime>("StartUtc")
@@ -65,9 +59,9 @@ namespace BookingApp.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ServiceId1");
+                    b.HasIndex("ServiceId");
 
-                    b.HasIndex("StaffId1");
+                    b.HasIndex("StaffId");
 
                     b.ToTable("Bookings");
                 });
@@ -106,10 +100,7 @@ namespace BookingApp.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<int>("BusinessId")
-                        .HasColumnType("integer");
-
-                    b.Property<Guid?>("BusinessId1")
+                    b.Property<Guid>("BusinessId")
                         .HasColumnType("uuid");
 
                     b.Property<DateTime>("CreatedAtUtc")
@@ -130,7 +121,7 @@ namespace BookingApp.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("BusinessId1");
+                    b.HasIndex("BusinessId");
 
                     b.ToTable("Services");
                 });
@@ -141,10 +132,7 @@ namespace BookingApp.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<int>("BusinessId")
-                        .HasColumnType("integer");
-
-                    b.Property<Guid?>("BusinessId1")
+                    b.Property<Guid>("BusinessId")
                         .HasColumnType("uuid");
 
                     b.Property<DateTime>("CreatedAtUtc")
@@ -159,7 +147,7 @@ namespace BookingApp.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("BusinessId1");
+                    b.HasIndex("BusinessId");
 
                     b.ToTable("StaffMembers");
                 });
@@ -211,11 +199,15 @@ namespace BookingApp.Infrastructure.Migrations
                 {
                     b.HasOne("BookingApp.Domain.Entities.Service", "Service")
                         .WithMany()
-                        .HasForeignKey("ServiceId1");
+                        .HasForeignKey("ServiceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("BookingApp.Domain.Entities.Staff", "Staff")
                         .WithMany("Bookings")
-                        .HasForeignKey("StaffId1");
+                        .HasForeignKey("StaffId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Service");
 
@@ -226,7 +218,9 @@ namespace BookingApp.Infrastructure.Migrations
                 {
                     b.HasOne("BookingApp.Domain.Entities.Business", "Business")
                         .WithMany("Services")
-                        .HasForeignKey("BusinessId1");
+                        .HasForeignKey("BusinessId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Business");
                 });
@@ -235,7 +229,9 @@ namespace BookingApp.Infrastructure.Migrations
                 {
                     b.HasOne("BookingApp.Domain.Entities.Business", "Business")
                         .WithMany("StaffMembers")
-                        .HasForeignKey("BusinessId1");
+                        .HasForeignKey("BusinessId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Business");
                 });

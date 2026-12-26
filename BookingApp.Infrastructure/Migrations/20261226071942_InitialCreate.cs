@@ -31,8 +31,7 @@ namespace BookingApp.Infrastructure.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
-                    BusinessId = table.Column<int>(type: "integer", nullable: false),
-                    BusinessId1 = table.Column<Guid>(type: "uuid", nullable: true),
+                    BusinessId = table.Column<Guid>(type: "uuid", nullable: false),
                     Name = table.Column<string>(type: "text", nullable: false),
                     DurationMinutes = table.Column<int>(type: "integer", nullable: false),
                     Price = table.Column<decimal>(type: "numeric", nullable: false),
@@ -43,10 +42,11 @@ namespace BookingApp.Infrastructure.Migrations
                 {
                     table.PrimaryKey("PK_Services", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Services_businesses_BusinessId1",
-                        column: x => x.BusinessId1,
+                        name: "FK_Services_businesses_BusinessId",
+                        column: x => x.BusinessId,
                         principalTable: "businesses",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -54,8 +54,7 @@ namespace BookingApp.Infrastructure.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
-                    BusinessId = table.Column<int>(type: "integer", nullable: false),
-                    BusinessId1 = table.Column<Guid>(type: "uuid", nullable: true),
+                    BusinessId = table.Column<Guid>(type: "uuid", nullable: false),
                     FullName = table.Column<string>(type: "text", nullable: false),
                     IsActive = table.Column<bool>(type: "boolean", nullable: false),
                     CreatedAtUtc = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
@@ -64,10 +63,11 @@ namespace BookingApp.Infrastructure.Migrations
                 {
                     table.PrimaryKey("PK_StaffMembers", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_StaffMembers_businesses_BusinessId1",
-                        column: x => x.BusinessId1,
+                        name: "FK_StaffMembers_businesses_BusinessId",
+                        column: x => x.BusinessId,
                         principalTable: "businesses",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -75,10 +75,8 @@ namespace BookingApp.Infrastructure.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
-                    ServiceId = table.Column<int>(type: "integer", nullable: false),
-                    ServiceId1 = table.Column<Guid>(type: "uuid", nullable: true),
-                    StaffId = table.Column<int>(type: "integer", nullable: false),
-                    StaffId1 = table.Column<Guid>(type: "uuid", nullable: true),
+                    ServiceId = table.Column<Guid>(type: "uuid", nullable: false),
+                    StaffId = table.Column<Guid>(type: "uuid", nullable: false),
                     CustomerName = table.Column<string>(type: "text", nullable: false),
                     CustomerPhone = table.Column<string>(type: "text", nullable: false),
                     StartUtc = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
@@ -91,15 +89,17 @@ namespace BookingApp.Infrastructure.Migrations
                 {
                     table.PrimaryKey("PK_Bookings", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Bookings_Services_ServiceId1",
-                        column: x => x.ServiceId1,
+                        name: "FK_Bookings_Services_ServiceId",
+                        column: x => x.ServiceId,
                         principalTable: "Services",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Bookings_StaffMembers_StaffId1",
-                        column: x => x.StaffId1,
+                        name: "FK_Bookings_StaffMembers_StaffId",
+                        column: x => x.StaffId,
                         principalTable: "StaffMembers",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -149,19 +149,19 @@ namespace BookingApp.Infrastructure.Migrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_Bookings_ServiceId1",
+                name: "IX_Bookings_ServiceId",
                 table: "Bookings",
-                column: "ServiceId1");
+                column: "ServiceId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Bookings_StaffId1",
+                name: "IX_Bookings_StaffId",
                 table: "Bookings",
-                column: "StaffId1");
+                column: "StaffId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Services_BusinessId1",
+                name: "IX_Services_BusinessId",
                 table: "Services",
-                column: "BusinessId1");
+                column: "BusinessId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_ServiceStaff_StaffMembersId",
@@ -169,9 +169,9 @@ namespace BookingApp.Infrastructure.Migrations
                 column: "StaffMembersId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_StaffMembers_BusinessId1",
+                name: "IX_StaffMembers_BusinessId",
                 table: "StaffMembers",
-                column: "BusinessId1");
+                column: "BusinessId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_WorkingHours_StaffId",
