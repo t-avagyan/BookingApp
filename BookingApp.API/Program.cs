@@ -1,3 +1,4 @@
+using BookingApp.API.Exceptions;
 using BookingApp.Application.Interfaces;
 using BookingApp.Application.Services;
 using BookingApp.Infrastructure.Persistence;
@@ -18,6 +19,9 @@ builder.Services.AddDbContext<BookingDbContext>(options => options.UseNpgsql(con
 builder.Services.AddScoped<IBusinessRepository, BusinessRepository>();
 builder.Services.AddScoped<IBusinessService, BusinessService>();
 
+builder.Services.AddExceptionHandler<DomainExceptionHandler>();
+builder.Services.AddProblemDetails();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -26,8 +30,10 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.MapControllers();
+app.UseExceptionHandler();
 
 app.UseHttpsRedirection();
+
+app.MapControllers();
 
 app.Run();
