@@ -6,5 +6,6 @@ namespace BookingApp.Application.Interfaces
     {
         Task AddAsync(Business business);
         Task<Business?> GetByIdAsync(Guid id);
+        Task<List<Business>> GetAllAsync();
     }
 }

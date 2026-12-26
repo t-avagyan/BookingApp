@@ -10,7 +10,7 @@ namespace BookingApp.Application.Services
         public async Task<BusinessResponseDto> CreateAsync(CreateBusinessRequestDto dto)
         {
             if (string.IsNullOrWhiteSpace(dto.Name))
-                throw new DomainException("Name is required.");
+                throw new DomainException("Business name is required.");
 
             if (!TimeZoneInfo.TryFindSystemTimeZoneById(dto.TimeZoneId, out _))
                 throw new DomainException("Invalid time zone.");
@@ -39,6 +39,13 @@ namespace BookingApp.Application.Services
             var response = ToResponse(businessEntity);
 
             return response;
+        }
+
+        public async Task<IReadOnlyList<BusinessResponseDto>> GetAllAsync()
+        {
+            var result = await businessRepository.GetAllAsync();
+
+            return result.Select(ToResponse).ToList();
         }
 
         private static BusinessResponseDto ToResponse(Business business)
