@@ -4,7 +4,7 @@ namespace BookingApp.Domain.Entities
 {
     public class Staff : BaseEntity
     {
-        public int BusinessId { get; set; }
+        public Guid BusinessId { get; set; }
         public Business? Business { get; set; }
         public string FullName { get; set; } = string.Empty;
         public bool IsActive { get; set; } = false;
