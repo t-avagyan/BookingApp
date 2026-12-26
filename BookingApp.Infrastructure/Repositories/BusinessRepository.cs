@@ -18,5 +18,10 @@ namespace BookingApp.Infrastructure.Repositories
         {
             return await context.Businesses.FirstOrDefaultAsync(b => b.Id == id);
         }
+
+        public async Task<List<Business>> GetAllAsync()
+        {
+            return await context.Businesses.AsNoTracking().ToListAsync();
+        }
     }
 }

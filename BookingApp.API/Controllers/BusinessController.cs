@@ -20,6 +20,14 @@ namespace BookingApp.API.Controllers
             return Ok(result);
         }
 
+        [HttpGet]
+        public async Task<ActionResult<IReadOnlyList<BusinessResponseDto>>> GetAllAsync()
+        {
+            var result = await service.GetAllAsync();
+            
+            return Ok(result);
+        }
+
         [HttpPost]
         public async Task<IActionResult> CreateAsync(CreateBusinessRequestDto dto)
         {
@@ -27,5 +35,7 @@ namespace BookingApp.API.Controllers
 
             return CreatedAtAction(nameof(GetByIdAsync), new { id = result.Id }, result);
         }
+
+        
     }
 }
