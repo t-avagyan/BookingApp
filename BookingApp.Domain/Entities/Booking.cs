@@ -5,9 +5,9 @@ namespace BookingApp.Domain.Entities
 {
     public class Booking : BaseEntity
     {
-        public int ServiceId { get; set; }
+        public Guid ServiceId { get; set; }
         public Service? Service { get; set; }
-        public int StaffId { get; set; }
+        public Guid StaffId { get; set; }
         public Staff? Staff { get; set; }
         public string CustomerName { get; set; } = string.Empty;
         public string CustomerPhone { get; set; } = string.Empty;
