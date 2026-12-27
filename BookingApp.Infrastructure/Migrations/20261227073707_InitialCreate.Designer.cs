@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace BookingApp.Infrastructure.Migrations
 {
     [DbContext(typeof(BookingDbContext))]
-    [Migration("20261226110709_AddServiceConfiguration")]
-    partial class AddServiceConfiguration
+    [Migration("20261227073707_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -145,7 +145,8 @@ namespace BookingApp.Infrastructure.Migrations
 
                     b.Property<string>("FullName")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
@@ -154,7 +155,7 @@ namespace BookingApp.Infrastructure.Migrations
 
                     b.HasIndex("BusinessId");
 
-                    b.ToTable("StaffMembers");
+                    b.ToTable("staff_members", (string)null);
                 });
 
             modelBuilder.Entity("BookingApp.Domain.Entities.WorkingHours", b =>

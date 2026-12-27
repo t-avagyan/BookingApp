@@ -27,22 +27,22 @@ namespace BookingApp.Infrastructure.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Services",
+                name: "services",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
                     BusinessId = table.Column<Guid>(type: "uuid", nullable: false),
-                    Name = table.Column<string>(type: "text", nullable: false),
+                    Name = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
                     DurationMinutes = table.Column<int>(type: "integer", nullable: false),
-                    Price = table.Column<decimal>(type: "numeric", nullable: false),
+                    Price = table.Column<decimal>(type: "numeric(10,2)", precision: 10, scale: 2, nullable: false),
                     IsActive = table.Column<bool>(type: "boolean", nullable: false),
                     CreatedAtUtc = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Services", x => x.Id);
+                    table.PrimaryKey("PK_services", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Services_businesses_BusinessId",
+                        name: "FK_services_businesses_BusinessId",
                         column: x => x.BusinessId,
                         principalTable: "businesses",
                         principalColumn: "Id",
@@ -50,20 +50,20 @@ namespace BookingApp.Infrastructure.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "StaffMembers",
+                name: "staff_members",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
                     BusinessId = table.Column<Guid>(type: "uuid", nullable: false),
-                    FullName = table.Column<string>(type: "text", nullable: false),
+                    FullName = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
                     IsActive = table.Column<bool>(type: "boolean", nullable: false),
                     CreatedAtUtc = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_StaffMembers", x => x.Id);
+                    table.PrimaryKey("PK_staff_members", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_StaffMembers_businesses_BusinessId",
+                        name: "FK_staff_members_businesses_BusinessId",
                         column: x => x.BusinessId,
                         principalTable: "businesses",
                         principalColumn: "Id",
@@ -89,15 +89,15 @@ namespace BookingApp.Infrastructure.Migrations
                 {
                     table.PrimaryKey("PK_Bookings", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Bookings_Services_ServiceId",
+                        name: "FK_Bookings_services_ServiceId",
                         column: x => x.ServiceId,
-                        principalTable: "Services",
+                        principalTable: "services",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Bookings_StaffMembers_StaffId",
+                        name: "FK_Bookings_staff_members_StaffId",
                         column: x => x.StaffId,
-                        principalTable: "StaffMembers",
+                        principalTable: "staff_members",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -113,15 +113,15 @@ namespace BookingApp.Infrastructure.Migrations
                 {
                     table.PrimaryKey("PK_ServiceStaff", x => new { x.ServicesId, x.StaffMembersId });
                     table.ForeignKey(
-                        name: "FK_ServiceStaff_Services_ServicesId",
+                        name: "FK_ServiceStaff_services_ServicesId",
                         column: x => x.ServicesId,
-                        principalTable: "Services",
+                        principalTable: "services",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_ServiceStaff_StaffMembers_StaffMembersId",
+                        name: "FK_ServiceStaff_staff_members_StaffMembersId",
                         column: x => x.StaffMembersId,
-                        principalTable: "StaffMembers",
+                        principalTable: "staff_members",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -141,9 +141,9 @@ namespace BookingApp.Infrastructure.Migrations
                 {
                     table.PrimaryKey("PK_WorkingHours", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_WorkingHours_StaffMembers_StaffId",
+                        name: "FK_WorkingHours_staff_members_StaffId",
                         column: x => x.StaffId,
-                        principalTable: "StaffMembers",
+                        principalTable: "staff_members",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -159,8 +159,8 @@ namespace BookingApp.Infrastructure.Migrations
                 column: "StaffId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Services_BusinessId",
-                table: "Services",
+                name: "IX_services_BusinessId",
+                table: "services",
                 column: "BusinessId");
 
             migrationBuilder.CreateIndex(
@@ -169,8 +169,8 @@ namespace BookingApp.Infrastructure.Migrations
                 column: "StaffMembersId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_StaffMembers_BusinessId",
-                table: "StaffMembers",
+                name: "IX_staff_members_BusinessId",
+                table: "staff_members",
                 column: "BusinessId");
 
             migrationBuilder.CreateIndex(
@@ -192,10 +192,10 @@ namespace BookingApp.Infrastructure.Migrations
                 name: "WorkingHours");
 
             migrationBuilder.DropTable(
-                name: "Services");
+                name: "services");
 
             migrationBuilder.DropTable(
-                name: "StaffMembers");
+                name: "staff_members");
 
             migrationBuilder.DropTable(
                 name: "businesses");

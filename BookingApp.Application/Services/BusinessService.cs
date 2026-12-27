@@ -12,6 +12,12 @@ namespace BookingApp.Application.Services
             if (string.IsNullOrWhiteSpace(dto.Name))
                 throw new DomainException("Business name is required.");
 
+            if (dto.Name.Length > 100)
+                throw new DomainException("Business name cannot be longer than 100 characters.");
+
+            if (!string.IsNullOrWhiteSpace(dto.Description) && dto.Description.Length > 1000)
+                throw new DomainException("Business description cannot be longer than 200 characters.");
+
             if (!TimeZoneInfo.TryFindSystemTimeZoneById(dto.TimeZoneId, out _))
                 throw new DomainException("Invalid time zone.");
             
