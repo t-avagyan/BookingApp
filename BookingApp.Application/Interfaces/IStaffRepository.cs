@@ -7,5 +7,7 @@ namespace BookingApp.Application.Interfaces
         Task AddAsync(Staff staff);
         Task<Staff?> GetByIdAsync(Guid id, Guid businessId);
         Task<List<Staff>> GetByBusinessIdAsync(Guid businessId);
+        Task<Staff?> GetByIdWithServicesAsync(Guid staffId, Guid bsuinessId);
+        Task SaveChangesAsync();
     }
 }

@@ -42,5 +42,15 @@ namespace BookingApp.API.Controllers
             return CreatedAtAction(nameof(GetByIdAsync), new { businessId, id = result.Id }, result);
         }
 
+        [HttpPost("{staffId}/services/{serviceId}")]
+        public async Task<IActionResult> AssignServiceToStaffMember(Guid businessId, Guid staffId, Guid serviceId)
+        {
+            var result = await service.AssignServiceAsync(businessId, staffId, serviceId);
+
+            if(!result)
+                return NotFound();
+
+            return NoContent();
+        }
     }
 }

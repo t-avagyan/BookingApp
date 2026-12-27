@@ -2,10 +2,11 @@
 using BookingApp.Application.Interfaces;
 using BookingApp.Domain.Entities;
 using BookingApp.Domain.Exceptions;
+using System.Reflection.Metadata.Ecma335;
 
 namespace BookingApp.Application.Services
 {
-    public class StaffService(IStaffRepository staffRepository, IBusinessRepository businessRepository) : IStaffService
+    public class StaffService(IStaffRepository staffRepository, IBusinessRepository businessRepository, IServiceRepository serviceRepository) : IStaffService
     {
         public async Task<StaffResponseDto?> CreateAsync(Guid businessId, CreateStaffRequestDto dto)
         {
@@ -13,7 +14,7 @@ namespace BookingApp.Application.Services
                 throw new DomainException("Staff member name is required.");
 
             if (dto.FullName.Length > 200)
-                throw new DomainException("Staff member name cannot be longer than 50 characters.");
+                throw new DomainException("Staff member name cannot be longer than 200 characters.");
                     
             var business = await businessRepository.GetByIdAsync(businessId);
 
@@ -54,6 +55,26 @@ namespace BookingApp.Application.Services
             return response.Select(ToResponse).ToList();
         }
 
+        public async Task<bool> AssignServiceAsync(Guid businessId, Guid staffId, Guid serviceId)
+        {
+            var staff = await staffRepository.GetByIdWithServicesAsync(staffId, businessId);
+
+            if (staff is null)
+                return false;
+
+            var service = await serviceRepository.GetByIdAsync(serviceId, businessId);
+
+            if (service is null)
+                return false;
+
+            if (!staff.Services.Contains(service))
+                staff.Services.Add(service);
+
+            await staffRepository.SaveChangesAsync();
+            
+            return true;
+        }
+
         private static StaffResponseDto ToResponse(Staff staff)
         {
             var response = new StaffResponseDto
@@ -65,6 +86,5 @@ namespace BookingApp.Application.Services
 
             return response;
         }
-
     }
 }
