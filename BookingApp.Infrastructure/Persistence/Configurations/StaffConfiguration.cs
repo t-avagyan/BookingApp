@@ -14,7 +14,7 @@ namespace BookingApp.Infrastructure.Persistence.Configurations
 
             builder.Property(s => s.FullName)
                 .IsRequired()
-                .HasMaxLength(50);
+                .HasMaxLength(200);
         }
     }
 }

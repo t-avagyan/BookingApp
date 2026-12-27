@@ -12,6 +12,9 @@ namespace BookingApp.Application.Services
             if (string.IsNullOrWhiteSpace(dto.FullName))
                 throw new DomainException("Staff member name is required.");
 
+            if (dto.FullName.Length > 200)
+                throw new DomainException("Staff member name cannot be longer than 50 characters.");
+                    
             var business = await businessRepository.GetByIdAsync(businessId);
 
             if (business is null)

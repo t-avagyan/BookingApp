@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace BookingApp.API.Controllers
 {
     [ApiController]
-    [Route("api/business/{businessId:guid}/staff")]
+    [Route("api/businesses/{businessId:guid}/staff")]
     public class StaffController(IStaffService service) : ControllerBase
     {
         [HttpGet("{id:guid}")]

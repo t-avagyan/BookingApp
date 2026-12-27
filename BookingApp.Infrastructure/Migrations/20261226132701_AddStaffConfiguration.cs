@@ -42,8 +42,8 @@ namespace BookingApp.Infrastructure.Migrations
             migrationBuilder.AlterColumn<string>(
                 name: "FullName",
                 table: "staff_members",
-                type: "character varying(50)",
-                maxLength: 50,
+                type: "character varying(200)",
+                maxLength: 200,
                 nullable: false,
                 oldClrType: typeof(string),
                 oldType: "text");
@@ -124,8 +124,8 @@ namespace BookingApp.Infrastructure.Migrations
                 type: "text",
                 nullable: false,
                 oldClrType: typeof(string),
-                oldType: "character varying(50)",
-                oldMaxLength: 50);
+                oldType: "character varying(200)",
+                oldMaxLength: 200);
 
             migrationBuilder.AddPrimaryKey(
                 name: "PK_StaffMembers",
