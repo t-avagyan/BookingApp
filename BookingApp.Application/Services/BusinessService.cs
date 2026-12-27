@@ -16,7 +16,7 @@ namespace BookingApp.Application.Services
                 throw new DomainException("Business name cannot be longer than 100 characters.");
 
             if (!string.IsNullOrWhiteSpace(dto.Description) && dto.Description.Length > 1000)
-                throw new DomainException("Business description cannot be longer than 200 characters.");
+                throw new DomainException("Business description cannot be longer than 1000 characters.");
 
             if (!TimeZoneInfo.TryFindSystemTimeZoneById(dto.TimeZoneId, out _))
                 throw new DomainException("Invalid time zone.");

@@ -23,5 +23,17 @@ namespace BookingApp.Infrastructure.Repositories
         {
             return await context.StaffMembers.AsNoTracking().Where(s => s.BusinessId == businessID).ToListAsync();
         }
+
+        public async Task<Staff?> GetByIdWithServicesAsync(Guid staffId, Guid businessId)
+        {
+            var staff = await context.StaffMembers.Include(s => s.Services).FirstOrDefaultAsync(s => s.Id == staffId && s.BusinessId == businessId);
+
+            return staff;
+        }
+
+        public async Task SaveChangesAsync()
+        {
+            await context.SaveChangesAsync();
+        }
     }
 }
