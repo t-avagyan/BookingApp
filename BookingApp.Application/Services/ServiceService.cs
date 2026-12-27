@@ -12,6 +12,9 @@ namespace BookingApp.Application.Services
             if (string.IsNullOrWhiteSpace(dto.Name))
                 throw new DomainException("Service name is required.");
 
+            if (dto.Name.Length > 200)
+                throw new DomainException("Service name cannot be longer than 200 characters.");
+
             if (dto.DurationMinutes <= 0)
                 throw new DomainException("Service duration must be greater than zero.");
 
